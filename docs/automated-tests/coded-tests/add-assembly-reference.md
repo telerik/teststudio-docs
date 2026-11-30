@@ -28,3 +28,31 @@ Once the external class library is referenced in the project you need to add `us
 
 ![List the dll in Code behind](/img/advanced-topics/coded-steps/add-assembly-reference/fig5.png)
 
+## Add Assembly References from Network Locations
+
+Test Studio blocks assembly references from untrusted network locations by default. Loading an assembly from an untrusted source could expose your Windows credentials to a remote server. Blocked references are not loaded, compiled, or available for IntelliSense, and Test Studio displays a warning when the project opens.
+
+![Warning for an untrusted network reference](/img/advanced-topics/coded-steps/add-assembly-reference/network-reference-warning.png)
+
+To trust an assembly on a network location, open **Project Settings > Script**, click **Add Reference**, and browse to the assembly. Test Studio automatically adds its folder to the trusted locations list. To allow a reference that is already listed but blocked, add the same reference again. Test Studio must be able to write to the configuration file for this change to take effect.
+
+> **Important:** Adding a network reference also trusts its folder on this computer. Removing the reference from the project does **not** remove the folder from the trusted locations list. To stop trusting it, remove the folder manually from the configuration file.
+
+The trusted locations are stored in this machine-wide file:
+
+```
+%ProgramData%\Telerik\Test Studio\Configs\Telerik.TestStudio.NetworkReferencesList.config
+```
+
+Add or remove folders in the `TrustedLocations` list. For example:
+
+```json
+{
+  "TrustedLocations": [
+    "\\\\server\\share\\libs"
+  ]
+}
+```
+
+A trusted folder also allows references in its subfolders, so add only the folders you need. References on local drives (including mapped network drives) and on the same network share as the project do not need to be added. The list applies to all users on the computer. After editing it, reopen the project or restart Test Studio. Editing the file may require administrator permissions.
+
